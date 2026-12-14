@@ -48,6 +48,7 @@ export interface Publication {
   notionUrl?: string;
   canvaUrl?: string;
   fileUrl?: string;
+  slidesUrl?: string;
   accessLabel?: string;
 }
 
@@ -68,8 +69,7 @@ export const PERSONAL_INFO = {
   email: "mirhasibullah.zia@gmail.com",
   speakingVideoId: "GvxdOPbgXNg",
   socials: {
-    linkedin: "https://www.linkedin.com/in/hasib-zia/",
-    instagram: "https://www.instagram.com/hasib.zia/",
+    linkedin: "https://www.linkedin.com/in/mirhasibullahzia/",
     github: "https://github.com/hasibzia",
     notionResearch: "https://mirhasibullahzia.notion.site/The-Dependency-Trap-How-Ireland-s-Reliance-on-Multinationals-Deepens-Economic-Imbalances-1927b9d6466e8063bfa9cf89a2cbb501"
   }
@@ -257,11 +257,13 @@ export const RESEARCH_ITEMS: Publication[] = [
   {
     id: "res-2",
     title: "Barriers to adoption of 3D printing for the manufacturing of biomedical devices",
-    subtitle: "Biomedical Engineering Research",
-    venue: "Biomedical Research",
-    year: "2025",
-    disciplineLabel: "Biomedical Research",
-    summary: "An investigation into the technical, regulatory, and manufacturing barriers shaping the adoption of 3D printing for biomedical devices.",
+    subtitle: "University of Limerick · Faculty of Science and Engineering",
+    venue: "Department of Engineering · Group Four",
+    year: "2026",
+    disciplineLabel: "Biomedical Engineering Research",
+    summary: "An investigation into the regulatory, ethical, biocompatibility, material defect, economic, and production scalability barriers shaping the adoption of 3D printing for biomedical metal devices and implants.",
+    fileUrl: "/assets/aistudio/Barriers_to_adoption_of_3D_for_the_manufacturing_of_biomedical_devices_File_576958f2.pdf",
+    slidesUrl: "/assets/aistudio/Group_4_Barriers_to_Adoption_of_3d_printing_for_the_manufacture_of_medical_devices_21ed834a.pdf",
     accessLabel: "Access"
   }
 ];

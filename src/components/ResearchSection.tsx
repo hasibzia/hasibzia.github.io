@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { ExternalLink, FileText, Upload, X } from 'lucide-react';
 import { RESEARCH_ITEMS } from '../data/portfolioData';
+import { PdfPreviewViewer } from './PdfPreviewViewer';
 
 export const ResearchSection: React.FC = () => {
   const [biomedFileUrl, setBiomedFileUrl] = useState<string | null>(null);
   const [activeAccessId, setActiveAccessId] = useState<string | null>(null);
+  const [activeDocType, setActiveDocType] = useState<'paper' | 'slides'>('paper');
 
   useEffect(() => {
     let cancelled = false;
@@ -29,6 +31,7 @@ export const ResearchSection: React.FC = () => {
       const url = URL.createObjectURL(file);
       setBiomedFileUrl(url);
       setActiveAccessId(id);
+      setActiveDocType('paper');
     }
   };
 
@@ -48,6 +51,8 @@ export const ResearchSection: React.FC = () => {
           {RESEARCH_ITEMS.map((item) => {
             const resolvedUrl = item.id === 'res-2' ? biomedFileUrl || item.fileUrl : item.fileUrl;
             const isDrawerOpen = activeAccessId === item.id;
+            const previewUrl =
+              activeDocType === 'slides' && item.slidesUrl ? item.slidesUrl : resolvedUrl;
 
             return (
               <div
@@ -105,18 +110,35 @@ export const ResearchSection: React.FC = () => {
 
                     {item.accessLabel && (
                       resolvedUrl ? (
-                        <a
-                          href={resolvedUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="vibrant-btn-primary flex items-center gap-2 px-6 py-2.5 text-xs font-extrabold rounded-full whitespace-nowrap shrink-0"
-                        >
-                          <FileText className="w-3.5 h-3.5" />
-                          <span>{item.accessLabel}</span>
-                          <ExternalLink className="w-3.5 h-3.5" />
-                        </a>
+                        <>
+                          <a
+                            href={resolvedUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="vibrant-btn-primary flex items-center gap-2 px-6 py-2.5 text-xs font-extrabold rounded-full whitespace-nowrap shrink-0"
+                          >
+                            <FileText className="w-3.5 h-3.5" />
+                            <span>{item.accessLabel}</span>
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (isDrawerOpen) {
+                                setActiveAccessId(null);
+                              } else {
+                                setActiveDocType('paper');
+                                setActiveAccessId(item.id);
+                              }
+                            }}
+                            className="flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-[#111116] bg-[#FAF7F2] hover:bg-white rounded-full transition-colors border-2 border-[#111116] shadow-[3px_3px_0px_#111116] cursor-pointer whitespace-nowrap shrink-0"
+                          >
+                            <span>{isDrawerOpen ? 'Hide Preview' : 'Preview PDF'}</span>
+                          </button>
+                        </>
                       ) : (
                         <button
+                          type="button"
                           onClick={() => setActiveAccessId(isDrawerOpen ? null : item.id)}
                           className="vibrant-btn-primary flex items-center gap-2 px-6 py-2.5 text-xs font-extrabold rounded-full cursor-pointer whitespace-nowrap shrink-0"
                         >
@@ -128,53 +150,88 @@ export const ResearchSection: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Inline Document Access Panel when file is awaiting attachment */}
+                {/* Inline Document Preview or Attachment Panel */}
                 {isDrawerOpen && (
-                  <div className="mt-6 p-5 rounded-xl bg-[#111116] text-white border-2 border-[#D2FD51]/60">
-                    <div className="flex items-start justify-between gap-4 mb-3">
+                  <div className="mt-6 p-4 sm:p-5 rounded-xl bg-[#111116] text-white border-2 border-[#D2FD51]/60">
+                    <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
                       <div>
                         <div className="text-xs font-mono font-bold text-[#D2FD51] uppercase tracking-wider mb-1">
-                          Research Document Access
+                          Research Document Preview
                         </div>
                         <p className="text-sm text-neutral-200">
-                          {resolvedUrl
-                            ? 'Research document ready.'
+                          {previewUrl
+                            ? item.title
                             : 'This research file is ready to be attached. You can also upload a local PDF preview right here.'}
                         </p>
                       </div>
-                      <button
-                        onClick={() => setActiveAccessId(null)}
-                        aria-label="Close document panel"
-                        className="p-1.5 rounded-full text-neutral-400 hover:text-white hover:bg-white/10 cursor-pointer"
-                      >
-                        <X className="w-4 h-4" />
-                      </button>
-                    </div>
 
-                    <div className="flex flex-wrap items-center gap-3">
-                      <label className="vibrant-btn-secondary flex items-center gap-2 px-4 py-2 text-xs font-extrabold rounded-full cursor-pointer">
-                        <Upload className="w-3.5 h-3.5 text-[#111116]" />
-                        <span>Attach PDF File</span>
-                        <input
-                          type="file"
-                          accept="application/pdf"
-                          onChange={(e) => handlePaperUpload(item.id, e)}
-                          className="hidden"
-                        />
-                      </label>
+                      <div className="flex items-center gap-2">
+                        {item.slidesUrl && resolvedUrl && (
+                          <div className="flex items-center rounded-full bg-white/10 p-1 border border-white/15">
+                            <button
+                              type="button"
+                              onClick={() => setActiveDocType('paper')}
+                              className={`px-3 py-1 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                                activeDocType === 'paper'
+                                  ? 'bg-[#D2FD51] text-[#111116]'
+                                  : 'text-white/80 hover:text-white'
+                              }`}
+                            >
+                              Full Report
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setActiveDocType('slides')}
+                              className={`px-3 py-1 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                                activeDocType === 'slides'
+                                  ? 'bg-[#D2FD51] text-[#111116]'
+                                  : 'text-white/80 hover:text-white'
+                              }`}
+                            >
+                              Slides
+                            </button>
+                          </div>
+                        )}
 
-                      {resolvedUrl && (
-                        <a
-                          href={resolvedUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="vibrant-btn-primary flex items-center gap-2 px-4 py-2 text-xs font-extrabold rounded-full"
+                        <button
+                          type="button"
+                          onClick={() => setActiveAccessId(null)}
+                          aria-label="Close document panel"
+                          className="p-1.5 rounded-full text-neutral-400 hover:text-white hover:bg-white/10 cursor-pointer"
                         >
-                          <span>Open Document</span>
-                          <ExternalLink className="w-3.5 h-3.5" />
-                        </a>
-                      )}
+                          <X className="w-4 h-4" />
+                        </button>
+                      </div>
                     </div>
+
+                    {previewUrl ? (
+                      <PdfPreviewViewer
+                        url={previewUrl}
+                        title={
+                          activeDocType === 'slides'
+                            ? `${item.title} Slides`
+                            : item.title
+                        }
+                        downloadFilename={
+                          activeDocType === 'slides'
+                            ? 'Barriers_to_Adoption_of_3D_Printing_Presentation.pdf'
+                            : 'Barriers_to_Adoption_of_3D_Printing_Biomedical_Devices.pdf'
+                        }
+                      />
+                    ) : (
+                      <div className="flex flex-wrap items-center gap-3">
+                        <label className="vibrant-btn-secondary flex items-center gap-2 px-4 py-2 text-xs font-extrabold rounded-full cursor-pointer">
+                          <Upload className="w-3.5 h-3.5 text-[#111116]" />
+                          <span>Attach PDF File</span>
+                          <input
+                            type="file"
+                            accept="application/pdf"
+                            onChange={(e) => handlePaperUpload(item.id, e)}
+                            className="hidden"
+                          />
+                        </label>
+                      </div>
+                    )}
                   </div>
                 )}
 

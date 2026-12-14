@@ -1,13 +1,12 @@
 import React from 'react';
-import { Mail, Linkedin, Instagram, FileText } from 'lucide-react';
+import { Mail, Linkedin } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
 interface HeroProps {
   onOpenContact: () => void;
-  onOpenCV: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenCV }) => {
+export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
   return (
     <section id="hero" className="relative bg-[#1E4EE0] text-white border-b-2 border-[#111116] overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 pt-12 pb-16 md:py-20">
@@ -44,7 +43,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenCV }) => {
             </div>
 
             <div>
-              {/* Primary Action Row: Contact + Curriculum Vitae + Socials */}
+              {/* Primary Action Row: Contact + LinkedIn */}
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   onClick={onOpenContact}
@@ -52,14 +51,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenCV }) => {
                 >
                   <Mail className="w-4 h-4 text-[#111116]" />
                   <span>Contact</span>
-                </button>
-
-                <button
-                  onClick={onOpenCV}
-                  className="vibrant-btn-secondary px-5 py-3 text-xs sm:text-sm font-extrabold rounded-full cursor-pointer flex items-center gap-2 whitespace-nowrap shrink-0"
-                >
-                  <FileText className="w-4 h-4 text-[#111116]" />
-                  <span>Curriculum Vitae</span>
                 </button>
 
                 <a
@@ -70,16 +61,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenCV }) => {
                   className="p-3 bg-[#FAF7F2] text-[#111116] hover:bg-[#D2FD51] border-2 border-[#111116] rounded-full transition-colors shadow-[3px_3px_0px_#111116]"
                 >
                   <Linkedin className="w-4 h-4" />
-                </a>
-
-                <a
-                  href={PERSONAL_INFO.socials.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Hasib Zia Instagram Profile"
-                  className="p-3 bg-[#FAF7F2] text-[#111116] hover:bg-[#D2FD51] border-2 border-[#111116] rounded-full transition-colors shadow-[3px_3px_0px_#111116]"
-                >
-                  <Instagram className="w-4 h-4" />
                 </a>
               </div>
 
@@ -117,21 +98,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenCV }) => {
             </div>
           </div>
 
-        </div>
-      </div>
-
-      {/* Editorial Ticker Divider Strip */}
-      <div className="w-full bg-[#111116] text-[#D2FD51] border-t-2 border-[#111116] py-3 px-6 overflow-hidden">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs font-mono font-semibold tracking-wider uppercase">
-          <span>Selected Works</span>
-          <span aria-hidden="true">·</span>
-          <span>Young Economist of the Year 2025</span>
-          <span aria-hidden="true">·</span>
-          <span>CSO Best Use of Data</span>
-          <span aria-hidden="true">·</span>
-          <span>Europe Direct National Champion</span>
-          <span aria-hidden="true">·</span>
-          <span>Fresh Film Festival Nominee</span>
         </div>
       </div>
     </section>

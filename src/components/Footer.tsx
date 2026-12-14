@@ -1,14 +1,13 @@
 import React from 'react';
-import { ArrowUp, Linkedin, Instagram, Github, Mail, ArrowUpRight } from 'lucide-react';
+import { ArrowUp, Linkedin, Github, Mail, ArrowUpRight } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
 interface FooterProps {
   onOpenContact: () => void;
   onNavigate: (sectionId: string) => void;
-  onOpenCV: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpenContact, onNavigate, onOpenCV }) => {
+export const Footer: React.FC<FooterProps> = ({ onOpenContact, onNavigate }) => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -60,11 +59,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact, onNavigate, onOpe
             <button onClick={() => onNavigate('awards')} className="hover:text-[#1E4EE0] hover:underline underline-offset-4 cursor-pointer">
               Awards
             </button>
+            <button onClick={() => onNavigate('articles')} className="hover:text-[#1E4EE0] hover:underline underline-offset-4 cursor-pointer">
+              Articles
+            </button>
             <button onClick={() => onNavigate('research')} className="hover:text-[#1E4EE0] hover:underline underline-offset-4 cursor-pointer">
               Research
-            </button>
-            <button onClick={onOpenCV} className="hover:text-[#1E4EE0] hover:underline underline-offset-4 cursor-pointer">
-              Curriculum Vitae
             </button>
             <button onClick={onOpenContact} className="underline underline-offset-4 cursor-pointer font-extrabold">
               Contact
@@ -82,16 +81,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact, onNavigate, onOpe
               className="p-2.5 bg-[#FAF7F2] text-[#111116] hover:bg-[#111116] hover:text-white rounded-full transition-colors border-2 border-[#111116]"
             >
               <Linkedin className="w-4 h-4" />
-            </a>
-
-            <a
-              href={PERSONAL_INFO.socials.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Hasib Zia Instagram"
-              className="p-2.5 bg-[#FAF7F2] text-[#111116] hover:bg-[#111116] hover:text-white rounded-full transition-colors border-2 border-[#111116]"
-            >
-              <Instagram className="w-4 h-4" />
             </a>
 
             <a

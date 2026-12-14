@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Copy, Check, ExternalLink, Linkedin, Instagram, Github, Send } from 'lucide-react';
+import { X, Copy, Check, ExternalLink, Linkedin, Github, Send } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
 interface ContactModalProps {
@@ -112,7 +112,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
         {/* Social Accounts Strip */}
         <div className="mb-6">
           <div className="text-xs font-bold text-[#111116] mb-2">Connect & Follow</div>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 gap-2">
             <a
               href={PERSONAL_INFO.socials.linkedin}
               target="_blank"
@@ -121,16 +121,6 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
             >
               <Linkedin className="w-4 h-4" />
               <span>LinkedIn</span>
-            </a>
-
-            <a
-              href={PERSONAL_INFO.socials.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-white hover:bg-[#D2FD51] border-2 border-[#111116] text-xs font-bold text-[#111116] transition-colors"
-            >
-              <Instagram className="w-4 h-4" />
-              <span>Instagram</span>
             </a>
 
             <a

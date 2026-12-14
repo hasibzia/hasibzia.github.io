@@ -50,7 +50,7 @@ export const AwardsSection: React.FC = () => {
         </div>
 
         {/* Me on the news subsection */}
-        <div className="pt-8 border-t-2 border-[#111116]/25">
+        <div id="articles" className="pt-8 border-t-2 border-[#111116]/25 scroll-mt-20">
           <div className="mb-8">
             <h3 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#111116]">
               Me on the news:
