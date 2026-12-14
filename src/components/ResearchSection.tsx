@@ -10,11 +10,12 @@ export const ResearchSection: React.FC = () => {
 
   useEffect(() => {
     let cancelled = false;
-    fetch('/biomedical-3d-printing.pdf', { method: 'HEAD' })
+    const fallbackPdfUrl = `${import.meta.env.BASE_URL}biomedical-3d-printing.pdf`;
+    fetch(fallbackPdfUrl, { method: 'HEAD' })
       .then((res) => {
         const contentType = res.headers.get('content-type') || '';
         if (!cancelled && res.ok && contentType.includes('pdf')) {
-          setBiomedFileUrl('/biomedical-3d-printing.pdf');
+          setBiomedFileUrl(fallbackPdfUrl);
         }
       })
       .catch(() => {

@@ -1,6 +1,8 @@
 import writeOwnStoryImg from '../assets/images/write_own_story_film_1794399736139.jpg';
 import hasibPortraitImg from '../assets/images/hasib_zia_portrait_1794397910246.jpg';
 
+const BASE = import.meta.env.BASE_URL;
+
 export interface Project {
   id: string;
   title: string;
@@ -83,7 +85,7 @@ export const PROJECTS: Project[] = [
     category: "Economics",
     year: "2025",
     role: "Lead Researcher",
-    image: "/assets/aistudio/HASIB_4cfac66d.png",
+    image: `${BASE}assets/aistudio/HASIB_4cfac66d.png`,
     imagePosition: "object-[50%_15%]",
     summary: "Senior Young Economist of the Year overall national winning research examining multinational corporation tax concentration and regional economic disparities in Ireland.",
     description: "An empirical investigation analysing the double edged nature of multinational investment in Ireland. Explores how extreme tax reliance on a small cluster of global firms creates revenue vulnerability alongside regional imbalances.",
@@ -104,7 +106,7 @@ export const PROJECTS: Project[] = [
     category: "Economics & Data",
     year: "2025",
     role: "Lead Researcher",
-    image: "/assets/aistudio/896841763_1625165539410925_1180019562938261349_n_4c1bd788.jpg",
+    image: `${BASE}assets/aistudio/896841763_1625165539410925_1180019562938261349_n_4c1bd788.jpg`,
     imagePosition: "object-[50%_48%]",
     summary: "Conferred by the Central Statistics Office Ireland for rigorous and transparent application of Irish open datasets to evaluate multinational concentration and regional economic imbalance.",
     description: "National special recognition awarded at the Central Statistics Office Awards Ceremony 2025 for leveraging official Irish economic, tax, and regional datasets in empirical public policy research.",
@@ -262,8 +264,8 @@ export const RESEARCH_ITEMS: Publication[] = [
     year: "2026",
     disciplineLabel: "Biomedical Engineering Research",
     summary: "An investigation into the regulatory, ethical, biocompatibility, material defect, economic, and production scalability barriers shaping the adoption of 3D printing for biomedical metal devices and implants.",
-    fileUrl: "/assets/aistudio/Barriers_to_adoption_of_3D_for_the_manufacturing_of_biomedical_devices_File_576958f2.pdf",
-    slidesUrl: "/assets/aistudio/Group_4_Barriers_to_Adoption_of_3d_printing_for_the_manufacture_of_medical_devices_21ed834a.pdf",
+    fileUrl: `${BASE}assets/aistudio/Barriers_to_adoption_of_3D_for_the_manufacturing_of_biomedical_devices_File_576958f2.pdf`,
+    slidesUrl: `${BASE}assets/aistudio/Group_4_Barriers_to_Adoption_of_3d_printing_for_the_manufacture_of_medical_devices_21ed834a.pdf`,
     accessLabel: "Access"
   }
 ];
@@ -275,7 +277,7 @@ export const SHELF_BOOKS: BookItem[] = [
     subtitle: "The Journey to Quantum Gravity",
     author: "Carlo Rovelli",
     status: "Reading",
-    coverImage: "/books/book_reality.jpg"
+    coverImage: `${BASE}books/book_reality.jpg`
   },
   {
     id: "book-2",
@@ -283,35 +285,35 @@ export const SHELF_BOOKS: BookItem[] = [
     subtitle: "Elites, Counter Elites and the Path of Political Disintegration",
     author: "Peter Turchin",
     status: "Reading",
-    coverImage: "/books/book_end_times.jpg"
+    coverImage: `${BASE}books/book_end_times.jpg`
   },
   {
     id: "book-3",
     title: "Sive",
     author: "John B. Keane",
     status: "Finished",
-    coverImage: "/books/book_sive.jpg"
+    coverImage: `${BASE}books/book_sive.jpg`
   },
   {
     id: "book-4",
     title: "Notes from the Underground",
     author: "Fyodor Dostoevsky",
     status: "Finished",
-    coverImage: "/books/book_notes.jpg"
+    coverImage: `${BASE}books/book_notes.jpg`
   },
   {
     id: "book-5",
     title: "Small Things Like These",
     author: "Claire Keegan",
     status: "Finished",
-    coverImage: "/books/book_small_things.jpg"
+    coverImage: `${BASE}books/book_small_things.jpg`
   },
   {
     id: "book-6",
     title: "The Dream of a Ridiculous Man",
     author: "Fyodor Dostoevsky",
     status: "Finished",
-    coverImage: "/books/book_ridiculous_man.jpg"
+    coverImage: `${BASE}books/book_ridiculous_man.jpg`
   },
   {
     id: "book-7",
@@ -319,13 +321,13 @@ export const SHELF_BOOKS: BookItem[] = [
     subtitle: "Everything You Need to Know",
     author: "New Scientist",
     status: "Finished",
-    coverImage: "/books/book_the_brain.jpg"
+    coverImage: `${BASE}books/book_the_brain.jpg`
   },
   {
     id: "book-8",
     title: "The Stranger",
     author: "Albert Camus",
     status: "Finished",
-    coverImage: "/books/book_the_stranger.jpg"
+    coverImage: `${BASE}books/book_the_stranger.jpg`
   }
 ];
